@@ -130,9 +130,9 @@ export const projects: Project[] = [
     url: 'https://github.com/natelandon/baseball-roster-app',
     demoUrl: 'https://baseball-roster-app.vercel.app',
     summary:
-      'Every MLB club’s active roster, pulled live from the league’s stats feed, with a player card for anyone on it.',
+      'Browse any MLB team’s active roster and open a card with each player’s bio and career stats, all pulled live from the league’s own data feed.',
     detail:
-      'An old MERN learning project, rebuilt and security-audited. The browser never talks to MLB directly: an Express API validates every request, keeps only the fields the UI needs, and caches responses so the free feed sees very little traffic.',
+      'The browser never talks to MLB directly. A typed Express API turns away anything that isn’t a real team or player, passes along only the fields the page needs, and caches at the edge, so a free public feed can sit behind a public site without getting hammered.',
     stack: ['React', 'TypeScript', 'TanStack Query', 'Express', 'Zod', 'Vitest', 'Vercel'],
   },
 ]
