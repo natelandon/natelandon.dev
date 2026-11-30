@@ -28,13 +28,14 @@ To update the résumé download, replace `public/Nathaniel-Landon-Resume.pdf`.
 
 ## Deploy
 
-Hosted on Cloudflare Pages, which builds from this repo on every push to `main`.
+Hosted on Cloudflare Workers (static assets), built from this repo on every push to `main`.
+`wrangler.jsonc` serves `dist/` and falls back to `index.html` for unknown paths, so the
+router handles `/the-route`, `/badges` and the rest.
 
-| Setting | Value |
+| Dashboard setting | Value |
 | --- | --- |
-| Framework preset | Vite (or None) |
+| Project (Worker) name | `natelandon-dev` (must match `name` in `wrangler.jsonc`) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node version | 22 (from `.nvmrc`) |
+| Deploy command | `npx wrangler deploy` |
 
-There's no `404.html`, so Pages serves `index.html` for unknown paths and the router handles `/the-route`, `/badges` and the rest.
+To deploy by hand instead: `npm run build && npx wrangler deploy`.
