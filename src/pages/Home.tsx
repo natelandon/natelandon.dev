@@ -34,14 +34,14 @@ export function HomePage() {
           <h2 id="odometer" className="visually-hidden">
             By the numbers
           </h2>
-          <dl className="odometer">
+          <ul className="odometer">
             {stats.map((s) => (
-              <div key={s.label} className="odo-cell">
-                <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
-              </div>
+              <li key={s.label} className="odo-cell">
+                <span className="odo-num">{s.value}</span>
+                <span className="odo-label">{s.label}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
 
