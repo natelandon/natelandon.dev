@@ -7,5 +7,7 @@
     "directory": "./dist",
     // Unknown paths like /badges get index.html so the router can handle them.
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Cloudflare's non-production branch builds run `wrangler preview`, which requires this block.
+  "previews": {}
 }
