@@ -3,7 +3,7 @@ export const profile = {
   fullName: 'Nathaniel Landon',
   title: 'Senior full-stack software engineer',
   home: 'Lewisville, Texas',
-  email: 'natelandon@gmail.com',
+  email: 'nate@natelandon.dev',
   linkedin: 'https://www.linkedin.com/in/natelandon/',
   github: 'https://github.com/natelandon',
   githubUser: 'natelandon',
