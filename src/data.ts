@@ -107,6 +107,7 @@ export const toolbox = [
 export const featured = {
   name: 'Arches Visitation Analytics',
   url: 'https://github.com/natelandon/arches-visitation',
+  demoUrl: 'https://arches-visitation-nate-landons-projects.vercel.app',
   summary:
     'A dashboard of visitor numbers for Arches National Park since 1929, where a local AI model explains each chart in plain language.',
   detail:

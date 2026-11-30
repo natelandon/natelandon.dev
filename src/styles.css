@@ -771,6 +771,22 @@ main:focus {
   border-color: rgb(28 26 51 / 0.35);
 }
 
+.billboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-outline {
+  border-color: var(--night);
+  color: var(--night);
+}
+
+.btn-outline:hover {
+  background: var(--night);
+  color: var(--sand);
+}
+
 .billboard-face .btn-primary:hover {
   background: var(--night);
   color: var(--sand);

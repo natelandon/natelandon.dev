@@ -53,9 +53,14 @@ export function AttractionsPage() {
               ))}
             </ul>
             <RepoActivity />
-            <a className="btn btn-primary" href={featured.url}>
-              View the code on GitHub
-            </a>
+            <div className="billboard-actions">
+              <a className="btn btn-primary" href={featured.demoUrl}>
+                Try the live demo
+              </a>
+              <a className="btn btn-outline" href={featured.url}>
+                View the code on GitHub
+              </a>
+            </div>
           </div>
           <div className="billboard-legs" aria-hidden="true" />
         </article>
