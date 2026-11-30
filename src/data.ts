@@ -104,16 +104,38 @@ export const toolbox = [
   { group: 'Cloud and tools', items: ['Azure', 'Azure DevOps', 'Docker', 'CI/CD', 'Git'] },
 ]
 
-export const featured = {
-  name: 'Arches Visitation Analytics',
-  url: 'https://github.com/natelandon/arches-visitation',
-  demoUrl: 'https://arches-visitation-nate-landons-projects.vercel.app',
-  summary:
-    'A dashboard of visitor numbers for Arches National Park since 1929, where a local AI model explains each chart in plain language.',
-  detail:
-    'The model isn’t trusted to get numbers right on its own. It returns structured claims, every number is checked against the field it cites, and only fully verified explanations are cached and shown.',
-  stack: ['React', 'TypeScript', 'D3', 'Zustand', 'FastAPI', 'SQLite', 'Mistral via Ollama'],
+export type Project = {
+  name: string
+  url: string
+  demoUrl: string
+  summary: string
+  detail: string
+  stack: string[]
 }
+
+/** Shown on the Projects page as billboards, top to bottom. */
+export const projects: Project[] = [
+  {
+    name: 'Arches Visitation Analytics',
+    url: 'https://github.com/natelandon/arches-visitation',
+    demoUrl: 'https://arches-visitation-nate-landons-projects.vercel.app',
+    summary:
+      'A dashboard of visitor numbers for Arches National Park since 1929, where a local AI model explains each chart in plain language.',
+    detail:
+      'The model isn’t trusted to get numbers right on its own. It returns structured claims, every number is checked against the field it cites, and only fully verified explanations are cached and shown.',
+    stack: ['React', 'TypeScript', 'D3', 'Zustand', 'FastAPI', 'SQLite', 'Mistral via Ollama'],
+  },
+  {
+    name: 'Lineup Card: Live MLB Rosters',
+    url: 'https://github.com/natelandon/baseball-roster-app',
+    demoUrl: 'https://baseball-roster-app.vercel.app',
+    summary:
+      'Every MLB club’s active roster, pulled live from the league’s stats feed, with a player card for anyone on it.',
+    detail:
+      'An old MERN learning project, rebuilt and security-audited. The browser never talks to MLB directly: an Express API validates every request, keeps only the fields the UI needs, and caches responses so the free feed sees very little traffic.',
+    stack: ['React', 'TypeScript', 'TanStack Query', 'Express', 'Zod', 'Vitest', 'Vercel'],
+  },
+]
 
 export type Badge = { name: string; earned: string; url?: string; note?: string }
 export type BadgeGroup = { issuer: string; tone: 'microsoft' | 'google' | 'ibm'; profile?: { label: string; url: string }; badges: Badge[] }
