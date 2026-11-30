@@ -26,6 +26,8 @@ Almost everything you'd change is in `src/data.ts`:
 
 To update the résumé download, replace `public/Nathaniel-Landon-Resume.pdf`.
 
+To regenerate the link-preview image (`public/og-image.png`), run `npm run dev`, then `npm run og` in a second terminal. The card itself is `src/pages/OgCard.tsx`, served at `/og` in development only.
+
 ## Deploy
 
 Hosted on Cloudflare Workers (static assets), built from this repo on every push to `main`.

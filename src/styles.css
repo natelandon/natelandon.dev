@@ -1113,3 +1113,65 @@ main:focus {
   }
 
 }
+
+/* ------------------------------------------------------------------
+   Share card (dev-only /og route, rendered to public/og-image.png)
+   ------------------------------------------------------------------ */
+.og-card {
+  position: relative;
+  overflow: hidden;
+  width: 1200px;
+  height: 630px;
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 0 72px 110px 64px;
+  background: linear-gradient(to bottom, var(--night) 0%, #2e2350 40%, var(--dusk) 72%, var(--glow) 100%);
+}
+
+.og-card .desert {
+  height: 190px;
+}
+
+.og-sign,
+.og-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.og-sign .sign {
+  width: 100%;
+}
+
+.og-copy p {
+  margin: 0;
+}
+
+.og-name {
+  font-family: var(--display);
+  font-size: 76px;
+  line-height: 1;
+  color: var(--sand);
+}
+
+.og-title {
+  margin-top: 18px !important;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--sand);
+}
+
+.og-stack {
+  margin-top: 10px !important;
+  font-size: 26px;
+  color: var(--sand-dim);
+}
+
+.og-url {
+  margin-top: 30px !important;
+  font-family: var(--display);
+  font-size: 30px;
+  color: var(--neon-teal);
+  text-shadow: 0 0 10px rgb(63 224 208 / 0.6);
+}
