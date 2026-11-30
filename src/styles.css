@@ -1,0 +1,1115 @@
+/* ------------------------------------------------------------------
+   Route 66 portfolio — tokens
+   ------------------------------------------------------------------ */
+:root {
+  --night: #1c1a33;      /* sky after dark, page background */
+  --dusk: #5b3f72;       /* upper sky at sunset */
+  --glow: #c2577a;       /* last light on the horizon */
+  --mesa: #33244a;
+  --sand: #e9d8b4;       /* caliche — body text on dark, panels on light */
+  --sand-dim: #c4b28f;
+  --asphalt: #2a2826;
+  --line: #f2c230;       /* highway center line */
+  --neon-pink: #ff4f8b;
+  --neon-teal: #3fe0d0;  /* turquoise, as in the jewelry */
+  --sign-green: #1e5a3c; /* mile-marker green */
+
+  --display: 'Bungee', 'Arial Black', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --script: 'Yellowtail', 'Brush Script MT', cursive;
+
+  /* type scale: 1.25 major third from 17px */
+  --step--1: 0.85rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.33rem;
+  --step-2: 1.66rem;
+  --step-3: 2.07rem;
+  --step-4: clamp(2.2rem, 4.5vw, 3.25rem);
+
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--sand);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--neon-teal);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--sand);
+}
+
+:focus-visible {
+  outline: 3px solid var(--neon-teal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 50;
+  background: var(--neon-teal);
+  color: var(--night);
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 72rem);
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------------
+   Header and footer
+   ------------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem var(--gutter);
+  background: rgb(28 26 51 / 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgb(233 216 180 / 0.12);
+}
+
+.shield {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.shield svg {
+  position: absolute;
+  inset: 0;
+  fill: var(--night);
+  stroke: var(--neon-teal);
+  stroke-width: 4;
+}
+
+.shield span {
+  position: relative;
+  font-family: var(--display);
+  font-size: 0.85rem;
+  color: var(--neon-pink);
+  margin-top: 0.15rem;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.35rem 0.1rem;
+  color: var(--sand);
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--neon-teal);
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--line);
+  border-bottom-color: var(--line);
+}
+
+.site-footer {
+  padding: 2.5rem var(--gutter) 3rem;
+  color: var(--sand-dim);
+  font-size: var(--step--1);
+  text-align: center;
+  border-top: 1px solid rgb(233 216 180 / 0.12);
+}
+
+/* ------------------------------------------------------------------
+   Buttons, chips, shared text
+   ------------------------------------------------------------------ */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: var(--neon-pink);
+  color: var(--night);
+}
+
+.btn-primary:hover {
+  background: var(--sand);
+  color: var(--night);
+}
+
+.btn-ghost {
+  border-color: var(--neon-teal);
+  color: var(--sand);
+}
+
+.btn-ghost:hover {
+  background: var(--neon-teal);
+  color: var(--night);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 52ch;
+  color: var(--sand);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.section-title {
+  font-size: var(--step-2);
+  color: var(--line);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.chips li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgb(233 216 180 / 0.35);
+  border-radius: 3px;
+  font-size: var(--step--1);
+}
+
+.chips-small li {
+  font-size: 0.8rem;
+}
+
+.band {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.page {
+  padding-bottom: 4rem;
+}
+
+.page-head {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: 2rem;
+}
+
+.page-head h1 {
+  font-size: var(--step-4);
+  color: var(--sand);
+}
+
+.status {
+  color: var(--sand-dim);
+}
+
+/* ------------------------------------------------------------------
+   Hero: the sky, the sign, the desert
+   ------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(92vh, 52rem);
+  display: flex;
+  align-items: center;
+  padding: 4rem var(--gutter) clamp(9rem, 18vw, 14rem);
+  background: linear-gradient(to bottom, var(--night) 0%, #2e2350 38%, var(--dusk) 68%, var(--glow) 100%);
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 30% 0;
+  width: 100%;
+  height: 70%;
+  pointer-events: none;
+}
+
+.stars .twinkle {
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+/* A shooting star streaks down from the top left every so often */
+.shooting-star {
+  position: absolute;
+  top: 6%;
+  left: 3%;
+  width: clamp(16rem, 45vw, 38rem);
+  transform: rotate(24deg);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.shooting-star span {
+  position: relative;
+  display: block;
+  width: 9rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(to right, rgb(255 255 255 / 0), rgb(255 244 214 / 0.55) 70%, #fff);
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.6);
+  opacity: 0;
+  animation: shoot 12s cubic-bezier(0.3, 0, 0.6, 1) 3s infinite;
+}
+
+/* the bright head */
+.shooting-star span::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgb(255 255 255 / 0.8), 0 0 16px 4px rgb(223 233 255 / 0.5);
+}
+
+@keyframes shoot {
+  0% { transform: translateX(-9rem) scaleX(0.3); opacity: 0; }
+  1% { opacity: 1; }
+  8% { transform: translateX(calc(clamp(16rem, 45vw, 38rem) - 9rem)) scaleX(1); opacity: 0; }
+  100% { transform: translateX(calc(clamp(16rem, 45vw, 38rem) - 9rem)); opacity: 0; }
+}
+
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-copy h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  color: var(--sand);
+  max-width: 20ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.desert {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(9rem, 22vw, 20rem);
+  z-index: 1;
+}
+
+/* UFO over the mesas ----------------------------------------------- */
+.ufo {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: clamp(3.5rem, 11vw, 10.5rem);
+  width: clamp(5.5rem, 9vw, 8rem);
+  pointer-events: none;
+  transform: translateX(105vw);
+  animation: ufo-fly 26s linear infinite;
+  animation-delay: 1.5s;
+}
+
+.ufo-craft {
+  animation: ufo-bob 2.2s ease-in-out infinite alternate;
+}
+
+.ufo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgb(63 224 208 / 0.35));
+}
+
+.ufo-beam {
+  opacity: 0;
+  animation: ufo-beam 26s linear infinite;
+  animation-delay: 1.5s;
+}
+
+.ufo-light {
+  fill: #ffe48a;
+  animation: ufo-blink 0.9s steps(1, end) infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+
+/* drift in, slow to a hover, beam down, then zip off left and stay gone */
+@keyframes ufo-fly {
+  0% { transform: translateX(105vw); animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1); }
+  20% { transform: translateX(58vw); animation-timing-function: ease-in-out; }
+  32% { transform: translateX(55vw); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  42% { transform: translateX(-12rem); }
+  100% { transform: translateX(-12rem); }
+}
+
+@keyframes ufo-beam {
+  0%, 21% { opacity: 0; }
+  23% { opacity: 0.9; }
+  25% { opacity: 0.55; }
+  27%, 30% { opacity: 0.85; }
+  32%, 100% { opacity: 0; }
+}
+
+@keyframes ufo-bob {
+  from { transform: translateY(-4px) rotate(-3deg); }
+  to { transform: translateY(4px) rotate(2deg); }
+}
+
+@keyframes ufo-blink {
+  0% { fill: #ffe48a; }
+  50% { fill: #ff4f8b; }
+}
+
+/* The neon sign ---------------------------------------------------- */
+.sign {
+  justify-self: center;
+  width: min(100%, 30rem);
+}
+
+.sign svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tube path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tube-pink .tube-glass {
+  stroke: var(--neon-pink);
+  stroke-width: 5;
+}
+
+.tube-pink .tube-core {
+  stroke: #ffe1ec;
+  stroke-width: 1.6;
+}
+
+.tube-warm .tube-glass {
+  stroke: #f5c842;
+  stroke-width: 4.5;
+}
+
+.tube-warm .tube-core {
+  stroke: #fffbe8;
+  stroke-width: 1.5;
+}
+
+.disc-letter {
+  font-family: var(--display);
+  font-size: 17px;
+  fill: #fffaf0;
+  text-anchor: middle;
+}
+
+.script-glass,
+.script-core {
+  font-family: var(--script);
+  font-size: 62px;
+  text-anchor: middle;
+}
+
+.script-glass {
+  fill: var(--neon-pink);
+  stroke: var(--neon-pink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.script-core {
+  fill: #ffe8f0;
+}
+
+.sub-letters {
+  font-family: var(--display);
+  font-size: 15px;
+  fill: #fffaf0;
+  text-anchor: middle;
+}
+
+.bulb {
+  fill: #5a4720;
+  stroke: #2b2210;
+  stroke-width: 1;
+}
+
+.bulb.on {
+  fill: #fff7d6;
+  stroke: #fff2b8;
+}
+
+.neon-script {
+  animation: tube-on 1.4s steps(1, end) 0.3s both;
+}
+
+.star-buzz {
+  animation: buzz 7s steps(1, end) 2s infinite;
+}
+
+.sign-vacancy {
+  width: fit-content;
+  margin: 0.6rem auto 0;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid #34364a;
+  border-radius: 6px;
+  background: linear-gradient(#22243a, #14151f);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+  font-family: var(--display);
+  font-size: var(--step-0);
+  color: #ffd1e1;
+  text-shadow: 0 0 4px #fff, 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+}
+
+/* the "No" tube is dark: there's a vacancy */
+.sign-vacancy .no {
+  color: #4a3f5e;
+  text-shadow: none;
+}
+
+@keyframes tube-on {
+  0% { opacity: 0.08; }
+  12% { opacity: 1; }
+  18% { opacity: 0.2; }
+  30% { opacity: 1; }
+  36% { opacity: 0.35; }
+  44%, 100% { opacity: 1; }
+}
+
+@keyframes buzz {
+  0%, 90% { opacity: 1; }
+  91% { opacity: 0.25; }
+  92% { opacity: 1; }
+  94% { opacity: 0.4; }
+  95%, 100% { opacity: 1; }
+}
+
+/* ------------------------------------------------------------------
+   Odometer band
+   ------------------------------------------------------------------ */
+.band-sand {
+  background: var(--sand);
+  color: var(--night);
+}
+
+.odometer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+}
+
+.odo-cell {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.6rem;
+}
+
+.odo-cell dd {
+  margin: 0;
+  width: fit-content;
+  padding: 0.35rem 0.7rem;
+  background: var(--asphalt);
+  color: #f7f1e3;
+  border-radius: 6px;
+  font-family: var(--display);
+  font-size: var(--step-3);
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.35);
+}
+
+.odo-cell dt {
+  max-width: 22ch;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   Story + toolbox
+   ------------------------------------------------------------------ */
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.toolbox h3 {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: var(--step-0);
+  color: var(--neon-teal);
+  margin-bottom: 0.4rem;
+}
+
+/* ------------------------------------------------------------------
+   The route: a road with mile markers
+   ------------------------------------------------------------------ */
+.highway {
+  position: relative;
+  list-style: none;
+  padding: 1rem 0 1rem 0;
+  margin-top: 1rem;
+}
+
+/* asphalt */
+.highway::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.5rem;
+  width: 4.5rem;
+  background: var(--asphalt);
+  border-inline: 3px solid #d8d2c4;
+  border-radius: 4px;
+}
+
+/* dashed center line */
+.highway::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(1.5rem + 2.25rem - 2px);
+  width: 4px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 22px, transparent 22px 44px);
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding-block: 1.25rem;
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  display: grid;
+  justify-items: center;
+  width: 3.6rem;
+  padding: 0.35rem 0 0.5rem;
+  margin-right: -0.4rem;
+  background: var(--sign-green);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.4);
+}
+
+.marker-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.marker-num {
+  font-family: var(--display);
+  font-size: 0.95rem;
+}
+
+.stop-card {
+  max-width: 60ch;
+  padding-top: 0.2rem;
+}
+
+.stop-card h2 {
+  font-size: var(--step-1);
+  color: var(--sand);
+  margin-bottom: 0.2rem;
+}
+
+.stop-place {
+  margin: 0;
+  font-weight: 700;
+  color: var(--neon-teal);
+}
+
+.stop-dates {
+  margin: 0 0 0.6rem;
+  color: var(--sand-dim);
+  font-size: var(--step--1);
+}
+
+.road-end {
+  margin-top: 1.5rem;
+  font-size: var(--step-1);
+}
+
+/* ------------------------------------------------------------------
+   Attractions: billboard
+   ------------------------------------------------------------------ */
+.billboard {
+  margin: 1rem 0 4rem;
+}
+
+.billboard-face {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--sand);
+  color: var(--night);
+  border: 10px solid #4a3a2a;
+  box-shadow: 0 0 0 3px #2b2117, 0 30px 50px rgb(0 0 0 / 0.45);
+}
+
+.billboard-face h2 {
+  font-size: var(--step-3);
+  color: var(--night);
+}
+
+.billboard-face p {
+  max-width: var(--measure);
+}
+
+.billboard-summary {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.billboard-face .chips li {
+  border-color: rgb(28 26 51 / 0.35);
+}
+
+.billboard-face .btn-primary:hover {
+  background: var(--night);
+  color: var(--sand);
+}
+
+.billboard-live {
+  margin-top: 1.25rem;
+  font-size: var(--step--1);
+  color: #5a4a3a;
+}
+
+.billboard-legs {
+  height: 2.5rem;
+  margin-inline: 18%;
+  background:
+    linear-gradient(#4a3a2a, #4a3a2a) left / 14px 100% no-repeat,
+    linear-gradient(#4a3a2a, #4a3a2a) right / 14px 100% no-repeat;
+}
+
+
+
+
+
+
+
+
+/* ------------------------------------------------------------------
+   Badges: embroidered souvenir patches
+   ------------------------------------------------------------------ */
+.patch-group {
+  margin-bottom: 3.5rem;
+}
+
+.patch-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.patch-group-head a {
+  color: var(--neon-teal);
+  font-weight: 700;
+}
+
+.patch-count {
+  color: var(--sand-dim);
+}
+
+.patches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.patch {
+  --patch: var(--dusk);
+  --thread: var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 8.5rem;
+  padding: 1.25rem 1.35rem;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.035) 0 2px, transparent 2px 5px),
+    var(--patch);
+  color: var(--sand);
+  border-radius: 1.1rem;
+  border: 4px solid color-mix(in srgb, var(--patch) 60%, black);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.35);
+  position: relative;
+}
+
+/* Marquee chase lights: round dots on a rounded rect, marching around the edge */
+.patch-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.patch-lights rect {
+  x: 7px;
+  y: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  rx: 0.6rem;
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Every bulb, unlit */
+.patch-lights .bulbs {
+  stroke-dasharray: 0.1 8.9;
+  opacity: 0.3;
+}
+
+/* Every third bulb lit, hopping one bulb per step */
+.patch-lights .lit {
+  stroke-dasharray: 0.1 26.9;
+  filter: drop-shadow(0 0 2px var(--thread)) drop-shadow(0 0 5px var(--thread));
+  animation: chase 0.6s steps(3) infinite;
+}
+
+@keyframes chase {
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+
+.patch > :not(.patch-lights) {
+  position: relative;
+}
+
+.patches-microsoft .patch {
+  --patch: var(--sign-green);
+}
+
+.patches-google .patch {
+  --patch: var(--dusk);
+  --thread: var(--neon-teal);
+}
+
+.patches-ibm .patch {
+  --patch: #24406e;
+  --thread: var(--sand);
+}
+
+.patch-name {
+  font-family: inherit;
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.patch-name a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--thread) 70%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.patch-name a:hover {
+  color: var(--thread);
+}
+
+.patch-meta {
+  margin: 0;
+  font-size: var(--step--1);
+  color: color-mix(in srgb, var(--sand) 80%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Contact postcard
+   ------------------------------------------------------------------ */
+.mail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #f3e8cf;
+  color: var(--night);
+  border-radius: 4px;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+
+.mail-greeting {
+  display: grid;
+  align-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(to bottom, #2e2350, var(--dusk) 55%, var(--glow));
+}
+
+.mail-small {
+  font-family: var(--body);
+  font-style: italic;
+  font-weight: 700;
+  font-size: var(--step-1);
+  color: var(--neon-teal);
+}
+
+.mail-big {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+  color: var(--line);
+  text-shadow: 3px 3px 0 var(--night), 5px 5px 0 var(--neon-pink);
+}
+
+.mail-back {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-left: 2px dashed rgb(28 26 51 / 0.3);
+}
+
+.stamp {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4.6rem;
+  background: var(--neon-teal);
+  border: 4px dotted #f3e8cf;
+  outline: 2px solid var(--neon-teal);
+  font-family: var(--display);
+  font-size: var(--step-2);
+  color: var(--night);
+}
+
+.mail-lines {
+  list-style: none;
+  margin: 4.5rem 0 0;
+  padding: 0;
+}
+
+.mail-lines li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgb(28 26 51 / 0.25);
+  overflow-wrap: anywhere;
+}
+
+.mail-lines span {
+  font-weight: 700;
+}
+
+.mail-lines a {
+  color: #8a1f4a;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------------ */
+@media (max-width: 52rem) {
+  .hero-inner,
+  .two-col,
+  .mail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .odometer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .mail-back {
+    border-left: 0;
+    border-top: 2px dashed rgb(28 26 51 / 0.3);
+  }
+}
+
+@media (max-width: 36rem) {
+  .highway::before {
+    left: 0.5rem;
+    width: 3rem;
+  }
+
+  .highway::after {
+    left: calc(0.5rem + 1.5rem - 2px);
+  }
+
+  .stop {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .marker {
+    justify-self: start;
+    margin: 0 0 0 0.1rem;
+  }
+
+  .site-header {
+    gap: 0.6rem;
+    padding-inline: 0.9rem;
+  }
+
+  .shield {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .nav-list {
+    flex-wrap: nowrap;
+    gap: 0.7rem;
+  }
+
+  .patch {
+    min-height: 0;
+  }
+
+  .nav-link {
+    font-size: var(--step--1);
+    white-space: nowrap;
+  }
+
+  .mail-lines li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    overflow-wrap: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-script,
+  .star-buzz,
+  .stars .twinkle,
+  .shooting-star span,
+  .ufo,
+  .ufo-craft,
+  .ufo-beam,
+  .ufo-light {
+    animation: none;
+  }
+
+  .ufo {
+    transform: translateX(72vw);
+  }
+
+  .patch-lights .lit {
+    animation: none;
+  }
+
+}
