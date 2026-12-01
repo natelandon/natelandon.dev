@@ -135,6 +135,16 @@ export const projects: Project[] = [
       'The browser never talks to MLB directly. A typed Express API turns away anything that isn’t a real team or player, passes along only the fields the page needs, and caches at the edge, so a free public feed can sit behind a public site without getting hammered.',
     stack: ['React', 'TypeScript', 'TanStack Query', 'Express', 'Zod', 'Vitest', 'Vercel'],
   },
+  {
+    name: 'Splits: MERN Training Log',
+    url: 'https://github.com/natelandon/mern-exercise-tracker',
+    demoUrl: 'https://mern-exercise-tracker-xi.vercel.app',
+    summary:
+      'Log workouts for a small squad, keep a roster, and watch the week’s minutes add up on a stadium-style scoreboard. It started as a 2020 tutorial app and is now rebuilt end to end in TypeScript on MongoDB, Express, React and Node.',
+    detail:
+      'Accessibility and security are tested, not assumed. Forms use the browser’s own validation, backed by the same rules on the server, and every error is tied to its field and announced to screen readers. axe checks each screen in the test suite, the API rejects NoSQL injection attempts, and the scoreboard is a single MongoDB aggregation.',
+    stack: ['React', 'TypeScript', 'Express', 'MongoDB', 'Mongoose', 'Zod', 'Vitest', 'Vercel'],
+  },
 ]
 
 export type Badge = { name: string; earned: string; url?: string; note?: string }
