@@ -108,6 +108,8 @@ export type Project = {
   name: string
   url: string
   demoUrl: string
+  /** Button text for demoUrl; defaults to "Try the live demo". */
+  demoLabel?: string
   summary: string
   detail: string
   stack: string[]
@@ -115,6 +117,17 @@ export type Project = {
 
 /** Shown on the Projects page as billboards, top to bottom. */
 export const projects: Project[] = [
+  {
+    name: 'SpeakerSite: Speaking Website and Booking CRM',
+    url: 'https://github.com/natelandon/CRM',
+    demoUrl: 'https://natelandon.com',
+    demoLabel: 'Visit the live site',
+    summary:
+      'A public website for a professional speaker with a private CRM behind it. An inquiry on the site becomes a lead, moves through a pipeline, and turns into a booked event that carries its contract, invoices and payments.',
+    detail:
+      'It’s built for the paperwork real bookings bring. Invoice status is calculated from the payments recorded, an event with money against it can’t be deleted, follow-up tasks appear on their own, and engagements paid by healthcare companies get Open Payments (Sunshine Act) fields. Claude tailors contract clauses from the event details, never names or contact info, and falls back to standard clauses. The public site is live; the CRM itself sits behind an admin sign-in.',
+    stack: ['.NET 9', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'TanStack Router', 'TanStack Query', 'Claude API'],
+  },
   {
     name: 'Arches Visitation Analytics',
     url: 'https://github.com/natelandon/arches-visitation',

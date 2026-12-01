@@ -50,7 +50,8 @@ function Billboard({ project }: { project: Project }) {
         <RepoActivity repoPath={repoPathOf(project.url)} />
         <div className="billboard-actions">
           <a className="btn btn-primary" href={project.demoUrl}>
-            Try the live demo<span className="visually-hidden"> of {project.name}</span>
+            {project.demoLabel ?? 'Try the live demo'}
+            <span className="visually-hidden"> of {project.name}</span>
           </a>
           <a className="btn btn-outline" href={project.url}>
             View the code on GitHub<span className="visually-hidden"> for {project.name}</span>
