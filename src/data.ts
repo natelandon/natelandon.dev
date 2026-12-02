@@ -174,6 +174,7 @@ export type Badge = { name: string; earned: string; url?: string; note?: string 
 export type BadgeGroup = { issuer: string; tone: 'microsoft' | 'google' | 'ibm'; profile?: { label: string; url: string }; badges: Badge[] }
 
 const googleProfile = 'https://www.skills.google/public_profiles/52d69d25-5905-4eb8-b4f2-3bf3e3aa0de2'
+const msAchievements = 'https://learn.microsoft.com/en-us/users/natelandon-4726/achievements?tab=tab-learning-paths'
 const credly = (id: string) => `https://www.credly.com/badges/${id}`
 
 export const badgeGroups: BadgeGroup[] = [
@@ -183,12 +184,16 @@ export const badgeGroups: BadgeGroup[] = [
     profile: { label: 'Microsoft Learn transcript', url: 'https://learn.microsoft.com/en-us/users/natelandon-4726/transcript' },
     badges: [
       { name: 'Pro Badge: GitHub Copilot – Proficient', earned: 'Nov 2026' },
+      { name: 'Azure Fundamentals: Describe Azure architecture and services', earned: 'Nov 2026', url: msAchievements, note: 'Learning path trophy' },
+      { name: 'Write your first code using C#', earned: 'Nov 2026', url: msAchievements, note: 'Learning path trophy' },
       {
         name: 'Microsoft Certified: Azure Fundamentals',
         earned: 'Mar 2025',
         url: 'https://learn.microsoft.com/en-us/users/natelandon-4726/transcript',
         note: 'Credential ID 655857-61E5H6',
       },
+      { name: 'Azure Fundamentals: Describe Azure management and governance', earned: 'Mar 2025', url: msAchievements, note: 'Learning path trophy' },
+      { name: 'Azure Fundamentals: Describe cloud concepts', earned: 'Mar 2025', url: msAchievements, note: 'Learning path trophy' },
     ],
   },
   {
