@@ -171,7 +171,7 @@ export const projects: Project[] = [
 ]
 
 export type Badge = { name: string; earned: string; url?: string; note?: string }
-export type BadgeGroup = { issuer: string; tone: 'microsoft' | 'google' | 'ibm'; profile?: { label: string; url: string }; badges: Badge[] }
+export type BadgeGroup = { issuer: string; tone: 'microsoft' | 'google' | 'aws' | 'ibm';profile?: { label: string; url: string }; badges: Badge[] }
 
 const googleProfile = 'https://www.skills.google/public_profiles/52d69d25-5905-4eb8-b4f2-3bf3e3aa0de2'
 const msAchievements = 'https://learn.microsoft.com/en-us/users/natelandon-4726/achievements?tab=tab-learning-paths'
@@ -211,6 +211,17 @@ export const badgeGroups: BadgeGroup[] = [
       { name: 'Introduction to Responsible AI', earned: 'Aug 2023', url: googleProfile },
       { name: 'Introduction to Large Language Models', earned: 'Aug 2023', url: googleProfile },
       { name: 'Introduction to Generative AI', earned: 'Aug 2023', url: googleProfile },
+    ],
+  },
+  {
+    issuer: 'Amazon Web Services',
+    tone: 'aws',
+    badges: [
+      { name: 'Amazon CodeWhisperer – Getting Started', earned: 'Oct 2023', note: 'AWS Skill Builder course' },
+      { name: 'AWS Messaging Services Overview', earned: 'Oct 2023', note: 'AWS Skill Builder course' },
+      { name: 'Getting into the Serverless Mindset', earned: 'Jul 2023', note: 'AWS Skill Builder course' },
+      { name: 'AWS Cloud Practitioner Essentials: Cloud Concepts', earned: 'Jul 2023', note: 'AWS Skill Builder course' },
+      { name: 'Job Roles in the Cloud', earned: 'Jun 2023', note: 'AWS Skill Builder course' },
     ],
   },
   {

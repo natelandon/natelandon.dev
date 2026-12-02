@@ -934,6 +934,11 @@ main:focus {
   --thread: var(--neon-teal);
 }
 
+.patches-aws .patch {
+  --patch: var(--asphalt);
+  --thread: var(--line);
+}
+
 .patches-ibm .patch {
   --patch: #24406e;
   --thread: var(--sand);
