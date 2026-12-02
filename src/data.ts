@@ -129,6 +129,16 @@ export const projects: Project[] = [
     stack: ['.NET 9', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'TanStack Router', 'TanStack Query', 'Claude API'],
   },
   {
+    name: 'Giant Sequoia: An Interactive Field Guide',
+    url: 'https://github.com/natelandon/GiantSequoia',
+    demoUrl: 'https://giant-sequoia.vercel.app',
+    summary:
+      'A 3D model of a giant sequoia, built to the measurements of the General Sherman Tree, that you can walk around, take a 10-stop guided tour of, and grow from seedling to 2,200 years old.',
+    detail:
+      'Play a natural ground fire beside a modern megafire, change the season and time of day, follow a squirrel up the trunk, and read 2,200 years of real tree-ring and fire-scar data from NOAA. A map shows all 81 groves and the 2020–21 fires. It holds 60 fps on an integrated laptop GPU and works with the keyboard and screen readers.',
+    stack: ['three.js', 'JavaScript', 'GLSL shaders', 'Vite', 'Python', 'NOAA data', 'Vercel'],
+  },
+  {
     name: 'Arches Visitation Analytics',
     url: 'https://github.com/natelandon/arches-visitation',
     demoUrl: 'https://arches-visitation-nate-landons-projects.vercel.app',
