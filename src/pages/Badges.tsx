@@ -8,7 +8,7 @@ export function BadgesPage() {
       <header className="page-head wrap">
         <h1>Souvenir patches</h1>
         <p className="lede">
-          {total} certifications and badges picked up along the way. Each one links to where you can verify it.
+          {total} certifications and badges picked up along the way. Where the issuer offers a public record, the badge links to it.
         </p>
       </header>
 
