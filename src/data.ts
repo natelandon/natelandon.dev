@@ -221,7 +221,6 @@ export const badgeGroups: BadgeGroup[] = [
       { name: 'AWS Messaging Services Overview', earned: 'Oct 2023', note: 'AWS Skill Builder course' },
       { name: 'Getting into the Serverless Mindset', earned: 'Jul 2023', note: 'AWS Skill Builder course' },
       { name: 'AWS Cloud Practitioner Essentials: Cloud Concepts', earned: 'Jul 2023', note: 'AWS Skill Builder course' },
-      { name: 'Job Roles in the Cloud', earned: 'Jun 2023', note: 'AWS Skill Builder course' },
     ],
   },
   {
