@@ -15,7 +15,7 @@ const attractionsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/
 const badgesRoute = createRoute({ getParentRoute: () => rootRoute, path: '/badges', component: BadgesPage })
 const contactRoute = createRoute({ getParentRoute: () => rootRoute, path: '/contact', component: ContactPage })
 
-const routeTree = rootRoute.addChildren([homeRoute, theRoute, attractionsRoute, badgesRoute, contactRoute])
+export const routeTree = rootRoute.addChildren([homeRoute, theRoute, attractionsRoute, badgesRoute, contactRoute])
 
 export const router = createRouter({ routeTree, scrollRestoration: true })
 
